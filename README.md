@@ -1,8 +1,16 @@
 # lucky845-site
 
+[![Deploy Pages](https://img.shields.io/github/actions/workflow/status/lucky845/lucky845-site/deploy.yml?style=flat-square&label=pages&branch=master)](https://github.com/lucky845/lucky845-site/actions/workflows/deploy.yml)
+[![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square&logo=vuedotjs&logoColor=white)](#技术栈)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](#技术栈)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](#技术栈)
+
 [lucky845.top](https://lucky845.top/) 个人主页的源码。Vite + Vue 3 + TypeScript 写成，构建产物由 GitHub Actions 发布到 GitHub Pages。
 
-页面没有外部依赖：不加载第三方字体、CDN 脚本或统计服务，动效用原生 CSS 与 Canvas。
+> [!NOTE]
+> 页面没有外部依赖：不加载第三方字体、CDN 脚本或统计服务，动效用原生 CSS 与 Canvas。
+
+---
 
 ## 本地开发
 
@@ -15,7 +23,17 @@ npm run preview   # 预览构建产物
 
 需要 Node 20 或更新。
 
-## 目录结构
+## 技术栈
+
+| 技术 | 用途 |
+| --- | --- |
+| Vue 3 | UI 框架（Composition API） |
+| TypeScript | 类型安全 |
+| Vite | 构建工具（含 `inject-note-count` 构建期注入笔记篇数） |
+
+---
+
+## 项目结构
 
 ```
 index.html                 入口，SEO 元信息、canonical、JSON-LD、favicon
@@ -39,7 +57,10 @@ src/
     projects.ts            九个项目
     links.ts               笔记入口与「在别处」
   styles/global.css        全部样式，设计 token 定义在 :root
+scripts/fetch-stats.mjs    构建前从博客拉取笔记统计
 ```
+
+---
 
 ## 改内容
 
@@ -52,7 +73,12 @@ src/
 | 配色、字号、间距、断点 | `src/styles/global.css` 的 `:root` 与各区块规则 |
 | 标题、描述、og、JSON-LD | `index.html` |
 
-文章更新后，笔记篇数、分类数、标签数由构建前的 `scripts/fetch-stats.mjs` 自动从博客拉取，不需要手改；只有 `index.html` 的 `meta description` 里写死的篇数要手动跟进。
+> [!TIP]
+> 笔记篇数、分类数、标签数由构建前的 `scripts/fetch-stats.mjs` 自动从博客拉取到 `src/data/blog-stats.json`；
+> 首页 `meta description` 里的 `__NOTE_COUNT__` 再由 `vite.config.ts` 的 `inject-note-count` 插件在构建期替换，
+> **不需要手改**。统计文件缺失时退回「一百多」。
+
+---
 
 ## 动效约定
 
@@ -60,6 +86,8 @@ src/
 - 无 JS、`prefers-reduced-motion: reduce`、打印时页面完整可见；canvas 在减少动效时只画一帧静态波形。
 - `App.vue` 有 3 秒兜底：观察器失灵时强制显示所有区块，不让内容困在透明里。
 - 截图验证时用 `--force-prefers-reduced-motion`，看到的就是减少动效用户的观感。
+
+---
 
 ## 部署
 
@@ -75,4 +103,4 @@ Pages 的 source 设为 **GitHub Actions**（`build_type=workflow`），自定�
 
 ## 数据口径
 
-笔记 152 篇、分类 23 个、标签 229 个、公开项目 14 个、归档 13 页（2026-11 快照），取自博客侧栏统计与 GitHub 仓库列表；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 里的篇数不写死，由 `vite.config.ts` 的 `inject-note-count` 在构建时从 `src/data/blog-stats.json` 注入，统计文件缺失时退回「一百多」。
+笔记 152 篇、分类 23 个、标签 229 个、公开项目 14 个、归档 13 页（2026-11 快照），取自博客侧栏统计与 GitHub 仓库列表；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。
