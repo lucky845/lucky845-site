@@ -57,7 +57,7 @@ src/
     projects.ts            十三个项目
     links.ts               笔记入口与「在别处」
   styles/global.css        全部样式，设计 token 定义在 :root
-scripts/fetch-stats.mjs    构建前从博客拉取笔记统计
+scripts/fetch-stats.mjs    构建前从博客拉取笔记统计，并从 GitHub API 数公开仓库（公开项目）
 ```
 
 ---
@@ -74,7 +74,8 @@ scripts/fetch-stats.mjs    构建前从博客拉取笔记统计
 | 标题、描述、og、JSON-LD | `index.html` |
 
 > [!TIP]
-> 笔记篇数、分类数、标签数由构建前的 `scripts/fetch-stats.mjs` 自动从博客拉取到 `src/data/blog-stats.json`；
+> 笔记篇数、分类数、标签数、归档页数由构建前的 `scripts/fetch-stats.mjs` 自动从博客拉取到 `src/data/blog-stats.json`；
+> 公开项目数也在这里取：GitHub 公开仓库数（非 fork、非 archived），走 GitHub API。
 > 首页 `meta description` 里的 `__NOTE_COUNT__` 再由 `vite.config.ts` 的 `inject-note-count` 插件在构建期替换，
 > **不需要手改**。统计文件缺失时退回「一百多」。
 
@@ -103,4 +104,4 @@ Pages 的 source 设为 **GitHub Actions**（`build_type=workflow`），自定�
 
 ## 数据口径
 
-笔记 152 篇、分类 23 个、标签 229 个、公开项目 15 个、归档 13 页（2026-11 快照），取自博客侧栏统计与 GitHub 仓库列表；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。
+笔记 152 篇、分类 23 个、标签 229 个、公开项目 16 个、归档 13 页（2026-12 快照），取自博客侧栏统计与 GitHub 仓库列表（公开项目 = 非 fork、非 archived 的公开仓库数）；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。

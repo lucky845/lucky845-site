@@ -42,6 +42,8 @@ interface BlogStats {
   stack: StackItem[]
   generatedAt: string
   fetchedAt?: string
+  /** 公开项目数：GitHub 上非 fork 非 archived 的公开仓库数，fetch-stats.mjs 顺手抓 */
+  publicRepos?: number
 }
 
 /**
@@ -68,6 +70,7 @@ export const FALLBACK: BlogStats = {
     { name: '系统管理', count: 13 },
   ],
   generatedAt: '2026-11-01T00:00:00.000Z',
+  publicRepos: 16,
 }
 
 const data = raw as Partial<BlogStats>
@@ -85,6 +88,15 @@ function numberOr(key: 'posts' | 'categories' | 'tags' | 'archivePages'): number
     ? Math.round(value)
     : FALLBACK[key]
 }
+
+/**
+ * 公开项目数：GitHub 上非 fork 非 archived 的公开仓库数，fetch-stats.mjs 抓的。
+ * 它不在博客 stats.json 里，所以不走 numberOr —— 校验规则一样：正数才用，否则退兜底。
+ */
+const publicRepos =
+  typeof data.publicRepos === 'number' && Number.isFinite(data.publicRepos) && data.publicRepos > 0
+    ? Math.round(data.publicRepos)
+    : FALLBACK.publicRepos!
 
 /** 标签列表要非空且每项字段齐全，否则退回兜底 */
 export const stack: StackItem[] = (() => {
@@ -106,8 +118,8 @@ export const stats: Stat[] = [
   { label: '笔记', value: numberOr('posts'), unit: '篇' },
   { label: '分类', value: numberOr('categories'), unit: '个' },
   { label: '标签', value: numberOr('tags'), unit: '个' },
-  // 公开项目挂在 GitHub，博客统计拿不到，仍然手工维护
-  { label: '公开项目', value: 15, unit: '个' },
+  // 公开项目来自 GitHub 仓库列表，由 fetch-stats.mjs 抓的 publicRepos
+  { label: '公开项目', value: publicRepos, unit: '个' },
   { label: '归档', value: numberOr('archivePages'), unit: '页' },
 ]
 

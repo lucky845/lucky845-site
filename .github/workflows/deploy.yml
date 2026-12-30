@@ -30,8 +30,11 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # 拉博客的 stats.json；抓不到会自动退回仓库里上一次的数据，不会中断部署
+      # 拉博客的 stats.json + GitHub 公开仓库数；抓不到会自动退回仓库里上一次的数据，不会中断部署
+      # GITHUB_TOKEN 把 GitHub API 的限额从匿名 60 次/小时提到 5000 次/小时
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
