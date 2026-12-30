@@ -25,6 +25,14 @@ export const projects: Project[] = [
     live: true,
   },
   {
+    name: 'media-toolbox',
+    href: 'https://media-toolbox.lucky845.top/',
+    description:
+      '浏览器里直接用的多媒体工具箱：图片压缩裁剪、PDF 合并拆分与密码加解密、视频转码、Word↔PDF 转换。同一份 Rust 核心编译成 wasm 给网页版、native 给 Tauri 2 桌面版，文件不离开本机，没有后端也没有上传。在线版有硬阈值（超限在解码前中止并引导桌面版），桌面版扛重活。',
+    tags: ['Rust', 'Tauri', 'WebAssembly'],
+    live: true,
+  },
+  {
     name: 'easy-captcha',
     href: 'https://github.com/lucky845/easy-captcha',
     description:

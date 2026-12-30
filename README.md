@@ -54,7 +54,7 @@ src/
     useInView.ts           元素首次进入视口即置真，之后不再翻转
   data/                    页面上的数字和文案都在这里，改内容只动这几个文件
     site.ts                站点信息、档案五行、技术栈十项、文案里的笔记篇数
-    projects.ts            九个项目
+    projects.ts            十三个项目
     links.ts               笔记入口与「在别处」
   styles/global.css        全部样式，设计 token 定义在 :root
 scripts/fetch-stats.mjs    构建前从博客拉取笔记统计
@@ -103,4 +103,4 @@ Pages 的 source 设为 **GitHub Actions**（`build_type=workflow`），自定�
 
 ## 数据口径
 
-笔记 152 篇、分类 23 个、标签 229 个、公开项目 14 个、归档 13 页（2026-11 快照），取自博客侧栏统计与 GitHub 仓库列表；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。
+笔记 152 篇、分类 23 个、标签 229 个、公开项目 15 个、归档 13 页（2026-11 快照），取自博客侧栏统计与 GitHub 仓库列表；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。
