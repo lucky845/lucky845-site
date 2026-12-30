@@ -118,7 +118,14 @@ async function fetchPublicRepos() {
   const headers = { accept: 'application/vnd.github+json', 'user-agent': 'lucky845-home-build' }
   if (GITHUB_TOKEN) headers.authorization = `Bearer ${GITHUB_TOKEN}`
 
-  const response = await fetch(GITHUB_REPOS, { headers })
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  let response
+  try {
+    response = await fetch(GITHUB_REPOS, { headers, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
   if (!response.ok) throw new Error(`GitHub API HTTP ${response.status}`)
   const repos = await response.json()
   if (!Array.isArray(repos)) throw new Error('GitHub 返回的不是数组')
@@ -195,13 +202,27 @@ async function main() {
   }
 
   // ---- 公开项目数：独立于博客统计，失败不拖累上面那部分 ----
-  try {
-    data.publicRepos = await fetchPublicRepos()
-    console.log(`[stats] 公开项目：${data.publicRepos} 个（GitHub 公开仓库，非 fork 非 archived）`)
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error)
+  // 和博客那边一样重试 3 次（1.5s / 3s 退避）：GitHub 偶发 5xx 一次不该就退到旧值。
+  let reposError = ''
+  let reposOk = false
+  for (let attempt = 1; attempt <= RETRIES + 1; attempt += 1) {
+    try {
+      data.publicRepos = await fetchPublicRepos()
+      reposOk = true
+      console.log(`[stats] 公开项目：${data.publicRepos} 个（GitHub 公开仓库，非 fork 非 archived）`)
+      break
+    } catch (error) {
+      reposError = error instanceof Error ? error.message : String(error)
+      if (attempt <= RETRIES) {
+        const wait = attempt * 1500
+        console.warn(`[stats] 公开项目第 ${attempt} 次失败（${reposError}），${wait}ms 后重试`)
+        await new Promise((done) => setTimeout(done, wait))
+      }
+    }
+  }
+  if (!reposOk) {
     const fallback = publicReposFromCache(cached) ?? FALLBACK.publicRepos
-    console.warn(`[stats] 公开项目抓取失败（${reason}），沿用上次的值：${fallback}`)
+    console.warn(`[stats] 公开项目抓取失败（${reposError}），沿用上次的值：${fallback}`)
     data.publicRepos = fallback
   }
 

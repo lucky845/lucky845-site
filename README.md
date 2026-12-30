@@ -105,3 +105,6 @@ Pages 的 source 设为 **GitHub Actions**（`build_type=workflow`），自定�
 ## 数据口径
 
 笔记 152 篇、分类 23 个、标签 229 个、公开项目 16 个、归档 13 页（2026-12 快照），取自博客侧栏统计与 GitHub 仓库列表（公开项目 = 非 fork、非 archived 的公开仓库数）；技术栈十项是该博客标签的真实计数。首页 `<meta name="description">` 的篇数由构建期注入（见上方 TIP）。
+
+> [!NOTE]
+> 「公开项目」是 GitHub 仓库计数，跟项目区块的「清单 · 13 件」（`projects.ts` 手写条目）不是一回事：前者还包含 `lucky845`、`lucky845-blog`、`lucky845-site` 这三个站点/博客仓库，所以比清单多 3。两个数字各自独立，不要互相校对。
